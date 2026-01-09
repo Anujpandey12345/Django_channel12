@@ -25,18 +25,20 @@ SECRET_KEY = 'django-insecure-mroaye8k3*5)us+!4dul!u^*5)4aibukk7gi4)s85h@64(zp3b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'channels',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'web'
 ]
 
 MIDDLEWARE = [
@@ -66,8 +68,18 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'channel.wsgi.application'
+# WSGI_APPLICATION = 'channel.wsgi.application'
+ASGI_APPLICATION = 'channel.asgi.application'
 
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("localhost", 6379)],
+        },
+    },
+}
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
