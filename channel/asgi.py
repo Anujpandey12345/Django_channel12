@@ -14,6 +14,7 @@ websocket_urlpatterns = [
     path('ws/test/', TestConsumer.as_asgi()),
 ]
 
+
 application = ProtocolTypeRouter({
     "http": django_asgi_app,
     "websocket": AuthMiddlewareStack(
@@ -22,3 +23,5 @@ application = ProtocolTypeRouter({
         )
     ),
 })
+
+
