@@ -6,7 +6,7 @@ import json
 from django.db import transaction
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
-
+import time
 from .models import Students
 
 
@@ -37,7 +37,8 @@ class CreateStudentsThread(threading.Thread):
                     age=random.randint(10, 50)
                 )
                 channel_layer = get_channel_layer()
-                data = {'count': i}
+                data = {'current_total': current_total, 'total': self.total, 'student_name': student_obj.student_name, 'student_email': student_obj.student_email, 'address': student_obj.address, 'age': student_obj.age}
+                print(data)
                 async_to_sync(channel_layer.group_send)(
                     'test_consumer_group', {
                         'type' : 'send_notification',
@@ -57,6 +58,7 @@ class CreateStudentsThread(threading.Thread):
                         }
                     }
                 )
+                time.sleep(1)
 
             print("Thread execution completed")
 

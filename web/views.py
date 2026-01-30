@@ -31,5 +31,5 @@ def index(request):
 
 def generate_student_data(request):
     total = request.GET.get('total')
-    CreateStudentsThread(total).start()
+    CreateStudentsThread(int(total)).start()
     return JsonResponse({'status': 200})

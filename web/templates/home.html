@@ -33,7 +33,7 @@
                 <tr>
                     <th>#</th>
                     <th>Name</th>
-                    <th>Email</th>
+                    <th>Address</th>
                     <th>Age</th>
                 </tr>
             </thead>
@@ -44,22 +44,43 @@
                     <td>mark@mail.com</td>
                     <td>25</td>
                 </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Jacob Thornton</td>
-                    <td>jacob@mail.com</td>
-                    <td>30</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>John Doe</td>
-                    <td>john@mail.com</td>
-                    <td>28</td>
-                </tr>
             </tbody>
         </table>
 
     </div>
+    
+
+    <script>
+        var url = 'ws://localhost:8000/ws/test/'
+        var socket = new WebSocket(url)
+        socket.onopen = function(e){
+            console.log('Socket connected')
+        }
+
+        socket.onmessage = function(e){
+            var data = JSON.parse(e.data);
+            console.log(data)
+            if(data.payload){
+                AddData(data.payload)
+            }
+        }
+        socket.onclose = function(e){
+            console.log('socket disconnected')
+        }
+
+        function AddData(data){
+            var html = `
+            <tr>
+                 <th scope='row'>${data.id}</td>
+                    <td>${data.student_name}</td>
+                    <td>${data.student_email}</td>
+                    <td>${data.age}</td>
+                    <td>${data.address}</td>
+                </tr>
+            `
+            document.getElementById('table_data').innerHTML += html
+        }
+    </script>
 
 </body>
 </html>
