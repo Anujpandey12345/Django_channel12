@@ -9,19 +9,7 @@ from .thread import CreateStudentsThread
 # Create your views here.
 
 def index(request):
-
-
-    for i in range(1, 10):
-        channel_layer = get_channel_layer()
-        data = {'count': i}
-        async_to_sync(channel_layer.group_send)(
-            'test_consumer_group', {
-                'type' : 'send_notification',
-                'value': json.dumps(data)
-            }
-        )
-
-        time.sleep(1)
+    CreateStudentsThread(10).start()  # Start creating 10 students
     return render(request, 'home.html')
 
 

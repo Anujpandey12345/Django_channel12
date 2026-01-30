@@ -58,7 +58,7 @@ class CreateStudentsThread(threading.Thread):
                         }
                     }
                 )
-                time.sleep(1)
+                # time.sleep(1)
 
             print("Thread execution completed")
 

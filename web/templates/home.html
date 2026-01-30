@@ -13,7 +13,7 @@
 
     <div class="container mt-5">
 
-        <h3 class="text-center mb-4">Student Creation Progress</h3>
+        <h3 class="text-center mb-4" id="creat">Student Creation Progress</h3>
 
         <!-- Static Progress Bar -->
         <div class="progress mb-4" style="height: 30px;">
@@ -33,15 +33,17 @@
                 <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Email</th>
                     <th>Address</th>
                     <th>Age</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="table_data">
                 <tr>
                     <td>1</td>
                     <td>Mark Otto</td>
                     <td>mark@mail.com</td>
+                    <td>Some Address</td>
                     <td>25</td>
                 </tr>
             </tbody>
@@ -60,8 +62,9 @@
         socket.onmessage = function(e){
             var data = JSON.parse(e.data);
             console.log(data)
-            if(data.payload){
-                AddData(data.payload)
+            if(data.Payload){
+                AddData(data.Payload)
+                increaseProgress(data.Payload.total, data.Payload.current_total)
             }
         }
         socket.onclose = function(e){
@@ -71,14 +74,22 @@
         function AddData(data){
             var html = `
             <tr>
-                 <th scope='row'>${data.id}</td>
+                 <td>${data.current_total}</td>
                     <td>${data.student_name}</td>
                     <td>${data.student_email}</td>
-                    <td>${data.age}</td>
                     <td>${data.address}</td>
+                    <td>${data.age}</td>
                 </tr>
             `
             document.getElementById('table_data').innerHTML += html
+        }
+
+        function increaseProgress(total, current_total){
+            var element = document.querySelector('.progress-bar')
+            var percent = parseInt((current_total / total) * 100)
+            document.getElementById('creat').innerHTML = percent + '%'
+            element.style.width = percent + '%'
+
         }
     </script>
 
